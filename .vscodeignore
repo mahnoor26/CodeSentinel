@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+tsconfig.json
+esbuild.js
+jest.config.js
+**/*.map
+**/*.ts
+node_modules/**
+coverage/**
+*.vsix
+.git/**
+**/*.test.ts
+.ai-risk-rules.example.json
+README.md

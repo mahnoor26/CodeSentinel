@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "id": "CUSTOM-001",
+      "category": "Custom",
+      "severity": "High",
+      "matchType": "regex",
+      "pattern": "deprecatedAuth\\(",
+      "languages": ["typescript", "javascript", "typescriptreact", "javascriptreact"],
+      "message": "Deprecated auth helper — migrate to auth.v2.",
+      "explanation": "Project policy forbids deprecatedAuth; it bypasses MFA checks."
+    }
+  ]
+}

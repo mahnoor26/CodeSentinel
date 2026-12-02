@@ -1,0 +1,108 @@
+{
+  "name": "ai-code-risk-visualizer",
+  "displayName": "AI Code Risk Visualizer",
+  "description": "Flags AI-generated and newly inserted code that touches security-sensitive patterns — auth, SQL, secrets, eval, filesystem, and network — so you can verify before shipping.",
+  "version": "0.1.0",
+  "publisher": "codesentinel",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "copilot",
+    "ai",
+    "risk",
+    "diagnostics"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiRiskVisualizer.openSettings",
+        "title": "AI Risk Visualizer: Open Settings"
+      },
+      {
+        "command": "aiRiskVisualizer.exportReport",
+        "title": "AI Risk Visualizer: Export Report"
+      },
+      {
+        "command": "aiRiskVisualizer.rescanWorkspace",
+        "title": "AI Risk Visualizer: Rescan Workspace"
+      }
+    ],
+    "configuration": {
+      "title": "AI Risk Visualizer",
+      "properties": {
+        "aiRiskVisualizer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI Code Risk Visualizer scanning."
+        },
+        "aiRiskVisualizer.minSeverity": {
+          "type": "string",
+          "enum": [
+            "Info",
+            "Low",
+            "Medium",
+            "High",
+            "Critical"
+          ],
+          "default": "Medium",
+          "description": "Minimum severity to display. Low/Info are opt-in (NFR-9)."
+        },
+        "aiRiskVisualizer.disabledRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Rule IDs to disable (e.g. SQL-001)."
+        },
+        "aiRiskVisualizer.debounceMs": {
+          "type": "number",
+          "default": 300,
+          "description": "Debounce delay in milliseconds before scanning after text changes."
+        },
+        "aiRiskVisualizer.insertionThreshold": {
+          "type": "number",
+          "default": 40,
+          "description": "Minimum characters inserted in a single change to trigger a scan (heuristic for AI/paste insertions)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "npm run compile:tsc && npm run compile:bundle",
+    "compile:tsc": "tsc -p ./",
+    "compile:bundle": "node esbuild.js",
+    "watch": "tsc -watch -p ./",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "typescript": "^5.6.3"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.17.6",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5"
+  }
+}
