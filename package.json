@@ -5,6 +5,14 @@
   "version": "0.1.0",
   "publisher": "codesentinel",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mahnoor26/CodeSentinel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mahnoor26/CodeSentinel/issues"
+  },
+  "homepage": "https://github.com/mahnoor26/CodeSentinel#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -84,14 +92,16 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "npm run compile:prod",
     "compile": "npm run compile:tsc && npm run compile:bundle",
+    "compile:prod": "npm run compile:tsc && npm run compile:bundle:prod",
     "compile:tsc": "tsc -p ./",
     "compile:bundle": "node esbuild.js",
+    "compile:bundle:prod": "node -e \"process.env.NODE_ENV='production'; require('./esbuild.js')\"",
     "watch": "tsc -watch -p ./",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "package": "vsce package"
+    "package": "vsce package --no-dependencies"
   },
   "dependencies": {
     "typescript": "^5.6.3"
@@ -100,7 +110,7 @@
     "@types/jest": "^29.5.14",
     "@types/node": "^20.17.6",
     "@types/vscode": "^1.85.0",
-    "@vscode/vsce": "^3.2.1",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.24.0",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.5"

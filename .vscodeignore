@@ -13,4 +13,7 @@ coverage/**
 .git/**
 **/*.test.ts
 .ai-risk-rules.example.json
-README.md
+
+# Bundled entry only — exclude tsc per-file emit (esbuild already inlined it)
+out/**
+!out/extension.js

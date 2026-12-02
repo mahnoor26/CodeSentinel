@@ -9,7 +9,7 @@ esbuild
     format: 'cjs',
     platform: 'node',
     target: 'node18',
-    sourcemap: true,
-    minify: false,
+    sourcemap: process.env.NODE_ENV !== 'production',
+    minify: process.env.NODE_ENV === 'production',
   })
   .catch(() => process.exit(1));
